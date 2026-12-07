@@ -3,39 +3,89 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Discord Components V2 Builder</title>
+<title>Discord Components V2 Builder By S70 SCRIPTS</title>
+<link id="faviconLink" rel="icon" type="image/png" href="https://i.postimg.cc/4yrM8gF1/bluelogo.png">
 <style>
   :root {
-    --bg-canvas: #121316;
-    --bg-surface: #1b1d21;
-    --bg-elevated: #24262c;
-    --bg-input: #141518;
-    --border-subtle: #2e3138;
+    --bg-canvas: #090b10;
+    --bg-glow-1: rgba(88, 101, 242, 0.18);
+    --bg-glow-2: rgba(35, 165, 90, 0.11);
+    --glass-panel: rgba(20, 23, 31, 0.72);
+    --glass-card: rgba(29, 33, 45, 0.66);
+    --glass-header: rgba(14, 17, 24, 0.78);
+    --glass-footer: rgba(14, 17, 24, 0.82);
+    --bg-input: rgba(9, 11, 16, 0.78);
+    --border-glass: rgba(255, 255, 255, 0.11);
+    --border-glass-strong: rgba(255, 255, 255, 0.2);
     --border-focus: #5865f2;
-    --text-primary: #f2f3f5;
-    --text-secondary: #9ba1ab;
-    --text-muted: #6c727d;
+    --text-primary: #f4f6f9;
+    --text-secondary: #a8b0bf;
+    --text-muted: #727a8a;
     --accent: #5865f2;
     --accent-hover: #4752c4;
     --success: #23a55a;
     --success-hover: #1d8a4b;
     --danger: #da373c;
     --danger-hover: #b82b30;
-    --discord-bg: #313338;
-    --discord-embed: #2b2d31;
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+    --discord-bg: rgba(49, 51, 56, 0.88);
+    --discord-embed: rgba(43, 45, 49, 0.92);
+    --mention-bg: rgba(88, 101, 242, 0.24);
+    --mention-bg-hover: rgba(88, 101, 242, 0.42);
+    --mention-text: #c9d2ff;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --control-h: 38px;
+    --shadow-glass: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
   }
 
   * {
     box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(121, 131, 245, 0.35) rgba(9, 11, 16, 0.45);
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: rgba(9, 11, 16, 0.45);
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(121, 131, 245, 0.34);
+    border: 2px solid transparent;
+    background-clip: content-box;
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(121, 131, 245, 0.58);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  html, body {
+    overflow-x: hidden;
   }
 
   body {
     margin: 0;
-    background: var(--bg-canvas);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 42%),
+      radial-gradient(circle at 88% 18%, var(--bg-glow-2), transparent 38%),
+      radial-gradient(circle at 50% 100%, rgba(88, 101, 242, 0.08), transparent 50%),
+      var(--bg-canvas);
     color: var(--text-primary);
     font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -43,166 +93,230 @@
 
   /* Header */
   header {
-    padding: 14px 28px;
-    background: rgba(27, 29, 33, 0.88);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-subtle);
+    padding: 12px clamp(16px, 3vw, 32px);
+    background: var(--glass-header);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--border-glass);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: 30;
   }
 
   .brand {
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
+    flex: 1 1 280px;
+  }
+
+  .brand > div {
+    min-width: 0;
   }
 
   .brand-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-    background: linear-gradient(135deg, #5865f2, #7983f5);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(88, 101, 242, 0.9), rgba(121, 131, 245, 0.75));
+    border: 1px solid rgba(255, 255, 255, 0.22);
     display: grid;
     place-items: center;
     font-weight: 800;
-    font-size: 16px;
+    font-size: 15px;
     color: #fff;
-    box-shadow: 0 2px 10px rgba(88, 101, 242, 0.35);
+    flex: none;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(88, 101, 242, 0.35);
+  }
+
+  .brand-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   h1 {
-    font-size: 17px;
+    font-size: clamp(15px, 1.35vw, 17px);
     font-weight: 700;
     margin: 0;
     letter-spacing: -0.01em;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
   .badge {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 99px;
-    background: rgba(88, 101, 242, 0.16);
-    color: #949cf7;
-    border: 1px solid rgba(88, 101, 242, 0.3);
+    background: rgba(88, 101, 242, 0.2);
+    color: #b0b6ff;
+    border: 1px solid rgba(121, 131, 245, 0.35);
   }
 
   header small {
     display: block;
     color: var(--text-secondary);
     font-size: 12px;
-    margin-top: 1px;
+    margin-top: 2px;
+    overflow-wrap: anywhere;
   }
 
   .header-actions {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     align-items: center;
+    flex-wrap: wrap;
   }
 
-  /* Buttons */
+  /* Buttons & Inputs */
   button, select, input, textarea {
     font: inherit;
+    max-width: 100%;
   }
 
   button {
-    border: 1px solid transparent;
+    height: var(--control-h);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: var(--radius-sm);
-    padding: 8px 14px;
-    background: var(--accent);
+    padding: 0 14px;
+    background: rgba(88, 101, 242, 0.9);
     color: #fff;
     cursor: pointer;
     font-weight: 600;
     font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    backdrop-filter: blur(8px);
+    transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease, opacity 0.15s ease;
   }
 
-  button:hover {
+  button:hover:not(:disabled) {
     background: var(--accent-hover);
+    border-color: rgba(255, 255, 255, 0.24);
   }
 
-  button:active {
+  button:active:not(:disabled) {
     transform: translateY(1px);
   }
 
+  button:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
   button.secondary {
-    background: var(--bg-elevated);
-    border-color: var(--border-subtle);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--border-glass);
     color: var(--text-primary);
   }
 
-  button.secondary:hover {
-    background: #2f323a;
-    border-color: #3f434d;
+  button.secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--border-glass-strong);
+  }
+
+  button.toggle-btn {
+    height: var(--control-h);
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-glass);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+  }
+
+  button.toggle-btn.is-active {
+    background: rgba(35, 165, 90, 0.18);
+    border-color: rgba(70, 196, 121, 0.45);
+    color: #6ce09a;
+  }
+
+  button.toggle-btn:not(.is-active) {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--border-glass);
+    color: var(--text-muted);
   }
 
   button.green {
-    background: var(--success);
+    background: rgba(35, 165, 90, 0.9);
   }
 
-  button.green:hover {
+  button.green:hover:not(:disabled) {
     background: var(--success-hover);
   }
 
   button.danger {
-    background: rgba(218, 55, 60, 0.14);
-    border-color: rgba(218, 55, 60, 0.3);
-    color: #f38b8e;
+    background: rgba(218, 55, 60, 0.18);
+    border-color: rgba(218, 55, 60, 0.35);
+    color: #ff9c9f;
   }
 
-  button.danger:hover {
+  button.danger:hover:not(:disabled) {
     background: var(--danger);
     color: #fff;
   }
 
   /* Main Layout */
   .layout {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: min(1680px, 100%);
     display: grid;
-    grid-template-columns: minmax(360px, 1.08fr) minmax(360px, 0.92fr);
-    gap: 24px;
-    padding: 24px 28px 48px;
-    max-width: 1520px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 24px);
+    padding: clamp(16px, 2.2vw, 28px);
     margin: 0 auto;
     align-items: start;
   }
 
   .right-column {
     position: sticky;
-    top: 82px;
+    top: 80px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: clamp(16px, 2vw, 24px);
+    min-width: 0;
   }
 
   .panel {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    background: var(--glass-panel);
+    backdrop-filter: blur(20px) saturate(135%);
+    -webkit-backdrop-filter: blur(20px) saturate(135%);
+    border: 1px solid var(--border-glass);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--shadow-glass);
+    min-width: 0;
   }
 
   .panel-head {
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--border-subtle);
+    min-height: 48px;
+    padding: 12px clamp(14px, 1.6vw, 20px);
+    border-bottom: 1px solid var(--border-glass);
     font-weight: 600;
     font-size: 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(255, 255, 255, 0.015);
+    flex-wrap: wrap;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.02);
   }
 
   .panel-subtitle {
@@ -212,49 +326,66 @@
   }
 
   .panel-body {
-    padding: 20px;
+    padding: clamp(16px, 1.8vw, 20px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
   }
 
-  /* Settings Grid */
-  .settings-card {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
+  /* Import Drawer / Card */
+  .import-box {
+    background: var(--glass-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(121, 131, 245, 0.35);
     border-radius: var(--radius-md);
     padding: 16px;
-    margin-bottom: 20px;
   }
 
-  .settings-grid {
-    display: grid;
-    grid-template-columns: 165px 1fr;
-    gap: 12px;
-  }
-
-  .settings-grid .full-span {
-    grid-column: 1 / -1;
-  }
-
-  .field-header {
+  .import-box-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     gap: 8px;
   }
 
-  .field-header label {
-    margin-bottom: 0 !important;
+  .import-box-head strong {
+    font-size: 13px;
   }
 
-  .toggle-inline {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    color: var(--text-secondary);
-    font-size: 11.5px;
+  .import-textarea {
+    min-height: 120px;
+    max-height: 260px;
+    overflow-y: auto;
+    font-family: "JetBrains Mono", Consolas, Monaco, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    background: var(--bg-input);
+    color: #dce4ee;
+    margin-bottom: 10px;
+  }
+
+  .import-feedback {
+    font-size: 12px;
+    margin-top: 8px;
     font-weight: 500;
-    cursor: pointer;
-    user-select: none;
+    overflow-wrap: anywhere;
+  }
+
+  .import-feedback.error {
+    color: #ff9c9f;
+  }
+
+  .import-feedback.ok {
+    color: #46c479;
+  }
+
+  /* Section & Field Alignment */
+  .section-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
   }
 
   .section-label {
@@ -265,43 +396,122 @@
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 10px;
+    letter-spacing: 0.07em;
+  }
+
+  .settings-card {
+    background: var(--glass-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+
+  .settings-grid .full-span {
+    grid-column: 1 / -1;
   }
 
   .field {
-    margin-bottom: 12px;
-  }
-
-  .field:last-child {
-    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
   }
 
   .field label {
-    display: block;
     color: var(--text-secondary);
     font-size: 12px;
     font-weight: 600;
-    margin-bottom: 6px;
+    line-height: 1.3;
   }
 
-  input, textarea, select {
+  /* Aligned Horizontal Control Rows */
+  .control-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .control-row > input[type="text"],
+  .control-row > input[type="number"],
+  .control-row > select {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: var(--control-h);
+  }
+
+  .color-picker-wrap {
+    position: relative;
+    width: var(--control-h);
+    height: var(--control-h);
+    flex: none;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-glass-strong);
+    background: var(--bg-input);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    transition: border-color 0.15s ease, opacity 0.15s ease;
+  }
+
+  .color-picker-wrap:focus-within {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.24);
+  }
+
+  .color-picker-wrap.is-disabled {
+    opacity: 0.42;
+    pointer-events: none;
+  }
+
+  input[type="color"] {
+    position: absolute;
+    inset: -6px;
+    width: calc(100% + 12px);
+    height: calc(100% + 12px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="url"],
+  select,
+  textarea {
     width: 100%;
     background: var(--bg-input);
     color: var(--text-primary);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-glass);
     border-radius: var(--radius-sm);
-    padding: 9px 11px;
+    padding: 0 11px;
     outline: none;
     transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
   }
 
+  input[type="text"],
+  input[type="number"],
+  input[type="url"],
+  select {
+    height: var(--control-h);
+  }
+
   input:disabled {
-    opacity: 0.45;
+    opacity: 0.42;
     cursor: not-allowed;
   }
 
   textarea {
+    padding: 9px 11px;
     resize: vertical;
     min-height: 76px;
     line-height: 1.5;
@@ -309,7 +519,90 @@
 
   input:focus, textarea:focus, select:focus {
     border-color: var(--border-focus);
-    box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.2);
+    box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.24);
+  }
+
+  /* Easy Typing Toolbar */
+  .typing-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: rgba(9, 11, 16, 0.65);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+  }
+
+  .toolbar-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .toolbar-group-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+
+  .fmt-btn {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    backdrop-filter: none;
+  }
+
+  .fmt-btn:hover:not(:disabled) {
+    background: rgba(88, 101, 242, 0.25);
+    border-color: rgba(121, 131, 245, 0.5);
+  }
+
+  .fmt-btn.mention-chip {
+    background: rgba(88, 101, 242, 0.14);
+    border-color: rgba(121, 131, 245, 0.32);
+    color: #c6cdff;
+  }
+
+  .fmt-btn.mention-chip:hover:not(:disabled) {
+    background: rgba(88, 101, 242, 0.3);
+    border-color: rgba(121, 131, 245, 0.6);
+    color: #fff;
+  }
+
+  .mention-popover {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    background: rgba(20, 23, 31, 0.92);
+    border: 1px solid rgba(121, 131, 245, 0.35);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+  }
+
+  .mention-popover input {
+    flex: 1 1 160px;
+    min-width: 120px;
+    height: 30px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .mention-popover button {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 12px;
   }
 
   /* Component Palette */
@@ -317,23 +610,23 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
-    margin-bottom: 22px;
   }
 
   .add-grid button {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
+    width: 100%;
+    background: var(--glass-card);
+    border: 1px solid var(--border-glass);
     color: var(--text-primary);
-    padding: 10px 12px;
+    padding: 0 12px;
     border-radius: var(--radius-md);
     justify-content: flex-start;
     font-size: 12.5px;
     font-weight: 600;
   }
 
-  .add-grid button:hover {
-    background: rgba(88, 101, 242, 0.14);
-    border-color: rgba(88, 101, 242, 0.5);
+  .add-grid button:hover:not(:disabled) {
+    background: rgba(88, 101, 242, 0.22);
+    border-color: rgba(121, 131, 245, 0.55);
     color: #fff;
   }
 
@@ -345,16 +638,21 @@
   }
 
   .item {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
+    background: var(--glass-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
     border-left: 3px solid var(--accent);
     border-radius: var(--radius-md);
     padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     transition: border-color 0.15s ease;
+    min-width: 0;
   }
 
   .item:hover {
-    border-color: #3e424c;
+    border-color: var(--border-glass-strong);
     border-left-color: var(--accent);
   }
 
@@ -362,9 +660,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
     padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     font-weight: 700;
     font-size: 13px;
     letter-spacing: 0.02em;
@@ -372,27 +671,28 @@
 
   .item-top span {
     color: var(--text-muted);
-    font-weight: 500;
+    font-weight: 600;
     font-size: 12px;
     margin-left: 4px;
   }
 
   .item-actions {
     display: flex;
-    gap: 5px;
+    gap: 6px;
+    flex-wrap: wrap;
   }
 
   .item-actions button {
-    padding: 4px 9px;
+    height: 30px;
+    padding: 0 10px;
     font-size: 12px;
-    border-radius: 5px;
+    border-radius: 6px;
   }
 
   .item textarea {
-    min-height: 68px;
+    min-height: 76px;
   }
 
-  /* Checkbox styling */
   .item label:has(input[type="checkbox"]) {
     display: inline-flex;
     align-items: center;
@@ -400,7 +700,7 @@
     color: var(--text-primary);
     font-size: 13px;
     cursor: pointer;
-    margin-top: 4px;
+    height: var(--control-h);
   }
 
   input[type="checkbox"] {
@@ -408,19 +708,25 @@
     width: 15px;
     height: 15px;
     cursor: pointer;
+    flex: none;
   }
 
   /* Live Discord Preview */
   .preview-wrap {
     background: var(--discord-bg);
-    min-height: 220px;
-    padding: 22px;
+    min-height: 200px;
+    max-height: 440px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: clamp(14px, 2vw, 22px);
   }
 
   .discord-message {
     display: flex;
-    gap: 14px;
+    gap: 12px;
+    align-items: flex-start;
     max-width: 100%;
+    min-width: 0;
   }
 
   .avatar {
@@ -428,26 +734,33 @@
     height: 40px;
     border-radius: 50%;
     background: var(--accent);
+    background-position: center;
+    background-repeat: no-repeat;
     display: grid;
     place-items: center;
     font-weight: 700;
     font-size: 16px;
     color: #fff;
     flex: none;
+    overflow: hidden;
   }
 
   .message-content {
     min-width: 0;
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
 
   .username {
     font-weight: 600;
     font-size: 15px;
-    margin-bottom: 6px;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
+    overflow-wrap: anywhere;
   }
 
   .username small {
@@ -455,24 +768,26 @@
     font-size: 10px;
     background: #5865f2;
     color: #fff;
-    padding: 1px 5px;
+    padding: 2px 6px;
     border-radius: 4px;
     letter-spacing: 0.03em;
+    line-height: 1.1;
   }
 
   .container-preview {
     background: var(--discord-embed);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-left: 4px solid #5865f2;
-    border-radius: 6px;
+    border-radius: 8px;
     padding: 14px 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-width: 0;
   }
 
   .container-preview.no-accent {
-    border-left: 1px solid rgba(255, 255, 255, 0.06);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .preview-text {
@@ -480,6 +795,27 @@
     overflow-wrap: anywhere;
     color: #dbdee1;
     font-size: 14px;
+  }
+
+  .preview-text h1,
+  .preview-text h2,
+  .preview-text h3 {
+    margin: 4px 0 6px;
+    color: #f2f3f5;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  .preview-text h1 {
+    font-size: 20px;
+  }
+
+  .preview-text h2 {
+    font-size: 17px;
+  }
+
+  .preview-text h3 {
+    font-size: 15px;
   }
 
   .preview-text code {
@@ -490,14 +826,30 @@
     font-size: 12.5px;
   }
 
+  .mention-pill {
+    display: inline-block;
+    padding: 0 4px;
+    border-radius: 3px;
+    background: var(--mention-bg);
+    color: var(--mention-text);
+    font-weight: 500;
+    cursor: default;
+  }
+
+  .mention-pill:hover {
+    background: var(--mention-bg-hover);
+    color: #fff;
+  }
+
   .preview-muted {
     color: var(--text-secondary);
   }
 
   .preview-section {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     align-items: flex-start;
+    min-width: 0;
   }
 
   .preview-section .body {
@@ -506,11 +858,12 @@
   }
 
   .thumb {
-    width: 80px;
-    height: 80px;
+    width: clamp(56px, 14vw, 80px);
+    height: clamp(56px, 14vw, 80px);
     object-fit: cover;
     border-radius: 8px;
     background: #1e1f22;
+    flex: none;
   }
 
   .sep {
@@ -524,12 +877,15 @@
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+    align-items: center;
   }
 
   .preview-buttons button {
+    height: 34px;
     font-size: 13px;
-    padding: 7px 14px;
-    border-radius: 4px;
+    padding: 0 14px;
+    border-radius: 5px;
+    backdrop-filter: none;
   }
 
   .preview-buttons .link {
@@ -538,24 +894,28 @@
 
   /* JSON Output */
   .json-area {
-    min-height: 240px;
+    height: 250px;
+    min-height: 180px;
+    max-height: 420px;
+    overflow: auto;
     font-family: "JetBrains Mono", Consolas, Monaco, monospace;
     font-size: 12px;
     line-height: 1.55;
-    background: #101114;
+    background: var(--bg-input);
     color: #c9d1d9;
-    border-color: var(--border-subtle);
+    border-color: var(--border-glass);
+    white-space: pre;
   }
 
   .json-actions {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
-    margin-top: 12px;
+    align-items: center;
   }
 
   .status {
-    color: #3ba55c;
+    color: #46c479;
     font-size: 12px;
     font-weight: 600;
   }
@@ -563,33 +923,73 @@
   .note {
     color: var(--text-secondary);
     font-size: 12px;
-    margin: 14px 0 0;
+    margin: 0;
     padding: 10px 12px;
-    background: rgba(255, 255, 255, 0.025);
+    background: rgba(255, 255, 255, 0.03);
     border-radius: var(--radius-sm);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-glass);
+    overflow-wrap: anywhere;
   }
 
-  @media (max-width: 980px) {
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border-glass);
+    background: var(--glass-footer);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    padding: 14px clamp(16px, 3vw, 32px);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    margin-top: auto;
+  }
+
+  footer strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 960px) {
     .layout {
-      grid-template-columns: 1fr;
-      padding: 16px;
+      grid-template-columns: minmax(0, 1fr);
     }
     .right-column {
       position: static;
     }
+  }
+
+  @media (max-width: 640px) {
+    header {
+      position: static;
+    }
+    .settings-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .add-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    header {
-      padding: 12px 16px;
-      flex-wrap: wrap;
+    .header-actions {
+      width: 100%;
+    }
+    .header-actions button {
+      flex: 1 1 auto;
     }
   }
 
-  @media (max-width: 520px) {
-    .settings-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 420px) {
+    .add-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .control-row {
+      flex-wrap: wrap;
+    }
+    .control-row > input[type="text"] {
+      flex: 1 1 100%;
+    }
+    .preview-section {
+      flex-direction: column;
     }
   }
 </style>
@@ -597,15 +997,16 @@
 <body>
 <header>
   <div class="brand">
-    <div class="brand-icon">V2</div>
+    <div class="brand-icon" id="brandLogo"><img id="brandLogoImg" src="https://i.postimg.cc/4yrM8gF1/bluelogo.png" alt="Logo" onerror="this.style.display='none';$('#brandLogoFallback').style.display='grid'"><span id="brandLogoFallback" style="display:none">V2</span></div>
     <div>
       <h1>Discord Components Builder <span class="badge">IS_COMPONENTS_V2</span></h1>
-      <small>Assemble layout blocks visually, preview live, and export clean JSON payloads.</small>
+      <small>Assemble layout blocks visually, import existing JSON to re-edit, and export payloads.</small>
     </div>
   </div>
   <div class="header-actions">
-    <button class="secondary" id="reset">Reset</button>
-    <button class="green" id="copyTop">Copy JSON</button>
+    <button type="button" class="secondary" id="toggleImport">Import JSON</button>
+    <button type="button" class="secondary" id="reset">Reset</button>
+    <button type="button" class="green" id="copyTop">Copy JSON</button>
   </div>
 </header>
 
@@ -616,44 +1017,67 @@
       <span class="panel-subtitle">Configure &amp; stack components</span>
     </div>
     <div class="panel-body">
-      <div class="section-label"><span>Container &amp; Preview Appearance</span></div>
-      <div class="settings-card">
-        <div class="settings-grid">
-          <div class="field">
-            <div class="field-header">
-              <label for="accent">Accent colour (hex)</label>
-              <label class="toggle-inline" title="Enable or disable container accent colour">
-                <input type="checkbox" id="accentEnabled" checked>
-                <span>Enabled</span>
-              </label>
+      <div class="import-box" id="importBox" hidden>
+        <div class="import-box-head">
+          <strong>Import JSON to Re-Edit</strong>
+          <button type="button" class="secondary" id="closeImport" style="height:30px;padding:0 10px;font-size:12px">Close</button>
+        </div>
+        <p class="panel-subtitle" style="margin:0 0 10px">Paste a Components V2 JSON payload below to load its components into the editor so you can modify it or create a new message.</p>
+        <textarea id="importInput" class="import-textarea" spellcheck="false" placeholder='{"flags":32768,"components":[{"type":17,"accent_color":5793266,"components":[{"type":10,"content":"Hello!"}]}]}'></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button type="button" id="applyImport">Load into Editor</button>
+          <button type="button" class="secondary" id="clearImport">Clear</button>
+        </div>
+        <div id="importFeedback" class="import-feedback"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-label"><span>Container &amp; Preview Appearance</span></div>
+        <div class="settings-card">
+          <div class="settings-grid">
+            <div class="field">
+              <label for="accent">Accent colour (hex &amp; picker)</label>
+              <div class="control-row">
+                <div class="color-picker-wrap" id="colorPickerWrap" title="Pick accent colour">
+                  <input type="color" id="accentPicker" value="#5865f2" aria-label="Accent colour picker">
+                </div>
+                <input type="text" id="accent" value="#5865f2" placeholder="#5865f2" maxlength="7">
+                <button type="button" id="accentToggleBtn" class="toggle-btn is-active" aria-pressed="true" title="Toggle accent colour on or off">Active</button>
+              </div>
             </div>
-            <input id="accent" value="#5865f2" placeholder="#5865f2">
-          </div>
-          <div class="field">
-            <label for="author">Bot / Author name (preview)</label>
-            <input id="author" value="Your Bot">
-          </div>
-          <div class="field full-span">
-            <label for="avatarUrl">Avatar URL (preview only)</label>
-            <input id="avatarUrl" placeholder="https://example.com/avatar.png">
+            <div class="field">
+              <label for="author">Bot / Author name (preview)</label>
+              <input type="text" id="author" value="Your Bot">
+            </div>
+            <div class="field full-span">
+              <label for="avatarUrl">Logo / Avatar / Web Icon URL (preview &amp; site icon)</label>
+              <div class="control-row">
+                <input type="text" id="avatarUrl" value="https://i.postimg.cc/4yrM8gF1/bluelogo.png" placeholder="https://example.com/avatar.png">
+                <button type="button" class="secondary" id="useDefaultLogo">Use S70 Logo</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="section-label"><span>Insert Component</span></div>
-      <div class="add-grid">
-        <button data-add="text">＋ Text Display</button>
-        <button data-add="section">＋ Section</button>
-        <button data-add="separator">＋ Separator</button>
-        <button data-add="buttons">＋ Action Row</button>
-        <button data-add="gallery">＋ Media Gallery</button>
-        <button data-add="file">＋ File</button>
+      <div class="section-block">
+        <div class="section-label"><span>Insert Component</span></div>
+        <div class="add-grid">
+          <button type="button" data-add="text">＋ Text Display</button>
+          <button type="button" data-add="section">＋ Section</button>
+          <button type="button" data-add="separator">＋ Separator</button>
+          <button type="button" data-add="buttons">＋ Action Row</button>
+          <button type="button" data-add="gallery">＋ Media Gallery</button>
+          <button type="button" data-add="file">＋ File</button>
+        </div>
       </div>
 
-      <div class="section-label"><span>Message Structure</span></div>
-      <div id="components" class="component-list"></div>
+      <div class="section-block">
+        <div class="section-label"><span>Message Structure</span></div>
+        <div id="components" class="component-list"></div>
+      </div>
 
-      <p class="note"><strong>Tip:</strong> Text Display supports Discord markdown (<code>**bold**</code>, <code>*italic*</code>, <code>`code`</code>). Use a Section to pair text with a right-aligned thumbnail.</p>
+      <p class="note"><strong>Tip:</strong> Use the quick toolbar above any text area to insert <code>#</code> / <code>##</code> / <code>###</code> headings, <strong>Bold</strong>, <em>Italic</em>, <s>Strikethrough</s>, or Discord <code>@role</code>, <code>@user</code>, and <code>#channel</code> mentions.</p>
     </div>
   </section>
 
@@ -682,9 +1106,9 @@
       <div class="panel-body">
         <textarea id="json" class="json-area" spellcheck="false" readonly></textarea>
         <div class="json-actions">
-          <button class="green" id="copyJson">Copy JSON</button>
-          <button class="secondary" id="downloadJson">Download .json</button>
-          <button class="secondary" id="formatJson">Refresh JSON</button>
+          <button type="button" class="green" id="copyJson">Copy JSON</button>
+          <button type="button" class="secondary" id="downloadJson">Download .json</button>
+          <button type="button" class="secondary" id="formatJson">Refresh JSON</button>
         </div>
         <p class="note">Includes <strong>flags: 32768</strong> (<code>IS_COMPONENTS_V2</code>). Paste directly into your Discord bot or webhook API request body.</p>
       </div>
@@ -692,40 +1116,206 @@
   </div>
 </main>
 
+<footer>
+  &copy; 2026 <strong>S70 SCRIPTS</strong>. All rights reserved.
+</footer>
+
 <script>
 const $=s=>document.querySelector(s);
-let items=[],seq=0;
+const DEFAULT_LOGO_URL='https://i.postimg.cc/4yrM8gF1/bluelogo.png';
+let items=[],seq=0,accentEnabled=true;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function isAccentEnabled(){return $('#accentEnabled')?$('#accentEnabled').checked:true;}
-function add(type){
+const normalizeHex=v=>{const m=String(v||'').trim().match(/^#?([0-9a-fA-F]{6})$/);return m?'#'+m[1].toLowerCase():null;};
+function isAccentEnabled(){return accentEnabled;}
+function setAccentEnabled(state){
+ accentEnabled=!!state;
+ const btn=$('#accentToggleBtn');
+ if(btn){
+  btn.classList.toggle('is-active',accentEnabled);
+  btn.setAttribute('aria-pressed',String(accentEnabled));
+  btn.textContent=accentEnabled?'Active':'Off';
+ }
+ renderPreview();
+}
+function add(type,customData){
  const id=++seq;
  const defaults={
-  text:{type:'text',content:'**Hello!**\nThis is a Discord Components V2 message.'},
-  section:{type:'section',content:'**Section title**\nAdd your section text here.',url:'https://example.com/image.png'},
+  text:{type:'text',content:'## Welcome!\nThis is a **Discord Components V2** message.'},
+  section:{type:'section',content:'### Section Title\nAdd your section text here.',url:'https://example.com/image.png'},
   separator:{type:'separator',divider:true,spacing:1},
   buttons:{type:'buttons',buttons:[{label:'Click me',style:1,custom_id:'example_click'}]},
   gallery:{type:'gallery',urls:['https://cdn.discordapp.com/embed/avatars/0.png']},
   file:{type:'file',url:'https://example.com/file.png',name:'example.png'}
  };
- items.push({id,...defaults[type]});render();
+ items.push({id,...defaults[type],...(customData||{})});render();
 }
 function remove(id){items=items.filter(x=>x.id!==id);render()}
 function move(id,dir){const i=items.findIndex(x=>x.id===id),j=i+dir;if(j<0||j>=items.length)return;[items[i],items[j]]=[items[j],items[i]];render()}
 function update(id,key,value){const x=items.find(x=>x.id===id);if(x)x[key]=value;renderPreview()}
+
+function applyTextareaEdit(itemId, textarea, transformFn){
+ const start=textarea.selectionStart??textarea.value.length;
+ const end=textarea.selectionEnd??textarea.value.length;
+ const val=textarea.value;
+ const result=transformFn(val,start,end);
+ if(!result)return;
+ textarea.value=result.nextValue;
+ update(itemId,'content',result.nextValue);
+ textarea.focus();
+ if(typeof result.selStart==='number'&&typeof result.selEnd==='number'){
+  textarea.setSelectionRange(result.selStart,result.selEnd);
+ }
+}
+
+function wrapSelection(prefix,suffix,placeholder){
+ return (val,start,end)=>{
+  const selected=val.slice(start,end)||placeholder;
+  const insert=prefix+selected+suffix;
+  const nextValue=val.slice(0,start)+insert+val.slice(end);
+  return {
+   nextValue,
+   selStart:start+prefix.length,
+   selEnd:start+prefix.length+selected.length
+  };
+ };
+}
+
+function prefixCurrentLine(prefix,placeholder){
+ return (val,start,end)=>{
+  const lineStart=val.lastIndexOf('\n',Math.max(0,start-1))+1;
+  const lineEndIdx=val.indexOf('\n',end);
+  const lineEnd=lineEndIdx===-1?val.length:lineEndIdx;
+  const currentLine=val.slice(lineStart,lineEnd);
+  const stripped=currentLine.replace(/^\s{0,3}#{1,3}\s+/,currentLine.trim()?'':'').trim()||placeholder;
+  const nextLine=prefix+' '+stripped;
+  const nextValue=val.slice(0,lineStart)+nextLine+val.slice(lineEnd);
+  return {
+   nextValue,
+   selStart:lineStart+prefix.length+1,
+   selEnd:lineStart+nextLine.length
+  };
+ };
+}
+
+function buildEditorToolbar(itemId){
+ return `
+  <div class="typing-toolbar" role="toolbar" aria-label="Discord text formatting and mentions">
+   <div class="toolbar-group">
+    <span class="toolbar-group-label">Style</span>
+    <button type="button" class="fmt-btn" data-fmt="h1" title="Heading 1 (#)"># H1</button>
+    <button type="button" class="fmt-btn" data-fmt="h2" title="Heading 2 (##)">## H2</button>
+    <button type="button" class="fmt-btn" data-fmt="h3" title="Heading 3 (###)">### H3</button>
+    <button type="button" class="fmt-btn" data-fmt="bold" title="Bold (**text**)"><b>B</b></button>
+    <button type="button" class="fmt-btn" data-fmt="italic" title="Italic (*text*)"><i>I</i></button>
+    <button type="button" class="fmt-btn" data-fmt="strike" title="Strikethrough (~~text~~)"><s>S</s></button>
+    <button type="button" class="fmt-btn" data-fmt="code" title="Inline Code (\`code\`)"><code>&lt;/&gt;</code></button>
+   </div>
+   <div class="toolbar-group">
+    <span class="toolbar-group-label">Mentions</span>
+    <button type="button" class="fmt-btn mention-chip" data-mention="role" title="Insert Role Mention (@&amp;role_id)">@ Role</button>
+    <button type="button" class="fmt-btn mention-chip" data-mention="user" title="Insert User Mention (@user_id)">@ User</button>
+    <button type="button" class="fmt-btn mention-chip" data-mention="channel" title="Insert Channel Mention (#channel_id)"># Channel</button>
+   </div>
+  </div>
+  <div class="mention-popover" data-mention-box hidden>
+   <span class="panel-subtitle" data-mention-label style="font-weight:700;color:#c6cdff">Role ID</span>
+   <input type="text" data-mention-id placeholder="Enter numeric Discord ID (e.g. 123456789012345678)">
+   <button type="button" data-mention-insert>Insert</button>
+   <button type="button" class="secondary" data-mention-cancel>Cancel</button>
+  </div>
+ `;
+}
+
+function bindEditorToolbar(el,itemId,textarea){
+ if(!textarea)return;
+ const popover=el.querySelector('[data-mention-box]');
+ const labelEl=el.querySelector('[data-mention-label]');
+ const idInput=el.querySelector('[data-mention-id]');
+ const insertBtn=el.querySelector('[data-mention-insert]');
+ const cancelBtn=el.querySelector('[data-mention-cancel]');
+ let activeMentionType='role';
+
+ el.querySelectorAll('[data-fmt]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   const kind=btn.dataset.fmt;
+   if(kind==='h1')applyTextareaEdit(itemId,textarea,prefixCurrentLine('#','Heading'));
+   else if(kind==='h2')applyTextareaEdit(itemId,textarea,prefixCurrentLine('##','Subheading'));
+   else if(kind==='h3')applyTextareaEdit(itemId,textarea,prefixCurrentLine('###','Section Heading'));
+   else if(kind==='bold')applyTextareaEdit(itemId,textarea,wrapSelection('**','**','bold text'));
+   else if(kind==='italic')applyTextareaEdit(itemId,textarea,wrapSelection('*','*','italic text'));
+   else if(kind==='strike')applyTextareaEdit(itemId,textarea,wrapSelection('~~','~~','strikethrough'));
+   else if(kind==='code')applyTextareaEdit(itemId,textarea,wrapSelection('`','`','code'));
+  });
+ });
+
+ el.querySelectorAll('[data-mention]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   activeMentionType=btn.dataset.mention;
+   if(!popover)return;
+   const titles={role:'Role ID',user:'User ID',channel:'Channel ID'};
+   const placeholders={
+    role:'Role ID (e.g. 123456789012345678)',
+    user:'User ID (e.g. 987654321098765432)',
+    channel:'Channel ID (e.g. 112233445566778899)'
+   };
+   if(labelEl)labelEl.textContent=titles[activeMentionType]||'ID';
+   if(idInput){
+    idInput.placeholder=placeholders[activeMentionType]||'Enter Discord ID';
+    idInput.value='';
+   }
+   popover.hidden=false;
+   if(idInput)idInput.focus();
+  });
+ });
+
+ if(insertBtn){
+  insertBtn.addEventListener('click',()=>{
+   const rawId=(idInput?.value||'').trim()||'123456789012345678';
+   const token=activeMentionType==='role'
+    ?`<@&${rawId}>`
+    :activeMentionType==='channel'
+     ?`<#${rawId}>`
+     :`<@${rawId}>`;
+   applyTextareaEdit(itemId,textarea,(val,start,end)=>{
+    const needLeadingSpace=start>0&&!/[\s\n]$/.test(val.slice(0,start))?' ':'';
+    const needTrailingSpace=end<val.length&&!/^[\s\n]/.test(val.slice(end))?' ':'';
+    const inserted=needLeadingSpace+token+needTrailingSpace;
+    const nextValue=val.slice(0,start)+inserted+val.slice(end);
+    const caret=start+inserted.length;
+    return {nextValue,selStart:caret,selEnd:caret};
+   });
+   if(popover)popover.hidden=true;
+  });
+ }
+
+ if(cancelBtn){
+  cancelBtn.addEventListener('click',()=>{if(popover)popover.hidden=true;textarea.focus();});
+ }
+
+ if(idInput){
+  idInput.addEventListener('keydown',e=>{
+   if(e.key==='Enter'){e.preventDefault();insertBtn?.click();}
+   else if(e.key==='Escape'){e.preventDefault();cancelBtn?.click();}
+  });
+ }
+}
+
 function render(){
  const root=$('#components');root.innerHTML='';
  if(!items.length)root.innerHTML='<div class="item preview-muted">No components yet. Choose a component above to start building your message.</div>';
  items.forEach((x,i)=>{
+  const slotNumber=i+1;
   const el=document.createElement('div');el.className='item';
   let controls='';
-  if(x.type==='text')controls=`<div class="field"><label>Text (Discord markdown supported)</label><textarea data-key="content">${esc(x.content)}</textarea></div>`;
-  if(x.type==='section')controls=`<div class="field"><label>Section text</label><textarea data-key="content">${esc(x.content)}</textarea></div><div class="field"><label>Thumbnail image URL</label><input data-key="url" value="${esc(x.url)}"></div>`;
+  if(x.type==='text')controls=`<div class="field"><label>Text (Discord markdown &amp; mentions supported)</label>${buildEditorToolbar(x.id)}<textarea data-key="content">${esc(x.content)}</textarea></div>`;
+  if(x.type==='section')controls=`<div class="field"><label>Section text</label>${buildEditorToolbar(x.id)}<textarea data-key="content">${esc(x.content)}</textarea></div><div class="field"><label>Thumbnail image URL</label><input type="text" data-key="url" value="${esc(x.url)}"></div>`;
   if(x.type==='separator')controls=`<div class="field"><label>Spacing</label><select data-key="spacing"><option value="1" ${x.spacing==1?'selected':''}>Small</option><option value="2" ${x.spacing==2?'selected':''}>Large</option></select></div><label><input type="checkbox" data-key="divider" ${x.divider?'checked':''} style="width:auto"> Show divider line</label>`;
-  if(x.type==='buttons')controls=`<div class="field"><label>Button label</label><input data-button="label" value="${esc(x.buttons[0].label)}"></div><div class="field"><label>Button style</label><select data-button="style"><option value="1">Primary</option><option value="2">Secondary</option><option value="3">Success</option><option value="4">Danger</option><option value="5">Link</option></select></div><div class="field"><label>Custom ID (styles 1–4) or URL (style 5)</label><input data-button="target" value="${esc(x.buttons[0].style===5?x.buttons[0].url:x.buttons[0].custom_id||'example_click')}"></div>`;
+  if(x.type==='buttons')controls=`<div class="field"><label>Button label</label><input type="text" data-button="label" value="${esc(x.buttons[0].label)}"></div><div class="field"><label>Button style</label><select data-button="style"><option value="1">Primary</option><option value="2">Secondary</option><option value="3">Success</option><option value="4">Danger</option><option value="5">Link</option></select></div><div class="field"><label>Custom ID (styles 1–4) or URL (style 5)</label><input type="text" data-button="target" value="${esc(x.buttons[0].style===5?x.buttons[0].url:x.buttons[0].custom_id||'example_click')}"></div>`;
   if(x.type==='gallery')controls=`<div class="field"><label>Image URL (one image per line)</label><textarea data-key="urls">${esc(x.urls.join('\n'))}</textarea></div>`;
-  if(x.type==='file')controls=`<div class="field"><label>Attachment URL</label><input data-key="url" value="${esc(x.url)}"></div><div class="field"><label>Filename</label><input data-key="name" value="${esc(x.name)}"></div>`;
-  el.innerHTML=`<div class="item-top"><div>${i+1}. ${x.type.toUpperCase()} <span>#${x.id}</span></div><div class="item-actions"><button class="secondary" data-move="-1">↑</button><button class="secondary" data-move="1">↓</button><button class="danger" data-remove>Remove</button></div></div>${controls}`;
+  if(x.type==='file')controls=`<div class="field"><label>Attachment URL</label><input type="text" data-key="url" value="${esc(x.url)}"></div><div class="field"><label>Filename</label><input type="text" data-key="name" value="${esc(x.name)}"></div>`;
+  el.innerHTML=`<div class="item-top"><div>${slotNumber}. ${x.type.toUpperCase()} <span>#${slotNumber}</span></div><div class="item-actions"><button type="button" class="secondary" data-move="-1">↑</button><button type="button" class="secondary" data-move="1">↓</button><button type="button" class="danger" data-remove>Remove</button></div></div>${controls}`;
   el.querySelectorAll('[data-key]').forEach(inp=>{let key=inp.dataset.key;inp.addEventListener('input',()=>{let v=inp.type==='checkbox'?inp.checked:inp.value;if(key==='spacing')v=Number(v);if(key==='urls')v=v.split('\n').map(s=>s.trim()).filter(Boolean);update(x.id,key,v)});});
+  bindEditorToolbar(el,x.id,el.querySelector('textarea[data-key="content"]'));
   el.querySelectorAll('[data-button]').forEach(inp=>{if(inp.dataset.button==='style')inp.value=x.buttons[0].style;inp.addEventListener('input',()=>{let b=x.buttons[0],k=inp.dataset.button;if(k==='label')b.label=inp.value;if(k==='style'){b.style=Number(inp.value);render()}if(k==='target'){if(b.style===5)b.url=inp.value;else b.custom_id=inp.value;}renderPreview()})});
   el.querySelector('[data-remove]').onclick=()=>remove(x.id);el.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>move(x.id,Number(b.dataset.move)));
   root.appendChild(el);
@@ -743,18 +1333,103 @@ function apiComponent(x){
 function payload(){
  const container={type:17,components:items.map(apiComponent)};
  if(isAccentEnabled()){
-  container.accent_color=parseInt(($('#accent').value||'#5865f2').replace('#',''),16)||5793266;
+  const hex=normalizeHex($('#accent').value)||'#5865f2';
+  container.accent_color=parseInt(hex.replace('#',''),16);
  }
  return {flags:32768,components:[container]};
 }
+function importJsonPayload(){
+ const fb=$('#importFeedback');
+ fb.className='import-feedback';
+ fb.textContent='';
+ const raw=($('#importInput').value||'').trim();
+ if(!raw){fb.className='import-feedback error';fb.textContent='Please paste a JSON payload first.';return;}
+ let parsed;
+ try{parsed=JSON.parse(raw);}catch(e){fb.className='import-feedback error';fb.textContent='Invalid JSON: '+e.message;return;}
+ const topComponents=Array.isArray(parsed)?parsed:Array.isArray(parsed?.components)?parsed.components:[];
+ const container=topComponents.find(c=>c&&c.type===17)||(!Array.isArray(parsed)&&parsed?.type===17?parsed:null);
+ const rawList=container&&Array.isArray(container.components)?container.components:topComponents;
+ if(!Array.isArray(rawList)||!rawList.length){fb.className='import-feedback error';fb.textContent='No supported Components V2 items found in the JSON.';return;}
+ if(container&&typeof container.accent_color==='number'){
+  const hex='#'+container.accent_color.toString(16).padStart(6,'0');
+  $('#accent').value=hex;
+  if($('#accentPicker'))$('#accentPicker').value=hex;
+  setAccentEnabled(true);
+ }else if(container){
+  setAccentEnabled(false);
+ }
+ const nextItems=[];
+ rawList.forEach(c=>{
+  if(!c||typeof c!=='object')return;
+  if(c.type===10){
+   nextItems.push({id:++seq,type:'text',content:String(c.content??'')});
+  }else if(c.type===9){
+   const textComp=Array.isArray(c.components)?c.components.find(sub=>sub&&sub.type===10):null;
+   const thumbUrl=c.accessory?.media?.url||c.accessory?.url||'';
+   nextItems.push({id:++seq,type:'section',content:String(textComp?.content??''),url:String(thumbUrl)});
+  }else if(c.type===14){
+   nextItems.push({id:++seq,type:'separator',divider:c.divider!==false,spacing:Number(c.spacing)===2?2:1});
+  }else if(c.type===1){
+   const btns=Array.isArray(c.components)?c.components.filter(b=>b&&b.type===2):[];
+   if(btns.length){
+    nextItems.push({
+     id:++seq,
+     type:'buttons',
+     buttons:btns.map(b=>Number(b.style)===5
+      ?{label:String(b.label||'Link'),style:5,url:String(b.url||'https://example.com')}
+      :{label:String(b.label||'Button'),style:Number(b.style)||1,custom_id:String(b.custom_id||'button_click')})
+    });
+   }
+  }else if(c.type===12){
+   const urls=Array.isArray(c.items)?c.items.map(it=>it?.media?.url).filter(Boolean):[];
+   nextItems.push({id:++seq,type:'gallery',urls});
+  }else if(c.type===13){
+   nextItems.push({id:++seq,type:'file',url:String(c.file?.url||c.url||''),name:String(c.name||'file')});
+  }
+ });
+ if(!nextItems.length){fb.className='import-feedback error';fb.textContent='Could not map any components from that JSON.';return;}
+ items=nextItems;
+ render();
+ fb.className='import-feedback ok';
+ fb.textContent='Loaded '+items.length+' component(s) into the editor. You can now edit and export a new message.';
+}
+function syncBranding(url){
+ const cleanUrl=(url||'').trim();
+ const activeUrl=cleanUrl||DEFAULT_LOGO_URL;
+ const fav=$('#faviconLink');
+ if(fav)fav.href=activeUrl;
+ const brandImg=$('#brandLogoImg');
+ const brandFallback=$('#brandLogoFallback');
+ if(brandImg){
+  brandImg.style.display='block';
+  if(brandFallback)brandFallback.style.display='none';
+  brandImg.src=activeUrl;
+ }
+ const av=$('#avatar');
+ if(cleanUrl){
+  av.style.backgroundImage=`url("${cleanUrl.replace(/"/g,'')}")`;
+  av.style.backgroundSize='cover';
+  av.textContent='';
+ }else{
+  av.style.backgroundImage='none';
+  av.textContent=($('#author').value||'Y').trim().charAt(0).toUpperCase()||'Y';
+ }
+}
 function renderPreview(){
- const p=$('#preview');p.innerHTML='';$('#authorPreview').textContent=$('#author').value||'Your Bot';$('#avatar').textContent=($('#author').value||'Y').trim().charAt(0).toUpperCase()||'Y';
- const avatarUrl=$('#avatarUrl').value;if(avatarUrl){$('#avatar').style.backgroundImage=`url("${avatarUrl.replace(/"/g,'')}")`;$('#avatar').style.backgroundSize='cover';$('#avatar').textContent=''}else{$('#avatar').style.backgroundImage='none'}
+ const p=$('#preview');p.innerHTML='';$('#authorPreview').textContent=$('#author').value||'Your Bot';
+ syncBranding($('#avatarUrl').value);
  const accentOn=isAccentEnabled();
+ const validHex=normalizeHex($('#accent').value)||'#5865f2';
+ if($('#accentPicker')&&$('#accentPicker').value.toLowerCase()!==validHex){
+  $('#accentPicker').value=validHex;
+ }
  $('#accent').disabled=!accentOn;
+ if($('#accentPicker'))$('#accentPicker').disabled=!accentOn;
+ const pickerWrap=$('#colorPickerWrap');
+ if(pickerWrap)pickerWrap.classList.toggle('is-disabled',!accentOn);
  if(accentOn){
   $('#preview').classList.remove('no-accent');
-  $('#preview').style.borderLeftColor=$('#accent').value||'#5865f2';
+  $('#preview').style.borderLeftColor=validHex;
  }else{
   $('#preview').classList.add('no-accent');
   $('#preview').style.borderLeftColor='';
@@ -764,16 +1439,54 @@ function renderPreview(){
   if(x.type==='text'){let d=document.createElement('div');d.className='preview-text';d.innerHTML=markdown(x.content);p.appendChild(d)}
   if(x.type==='section'){let d=document.createElement('div');d.className='preview-section';d.innerHTML=`<div class="body preview-text">${markdown(x.content)}</div><img class="thumb" src="${esc(x.url)}" onerror="this.style.display='none'">`;p.appendChild(d)}
   if(x.type==='separator'){let d=document.createElement('hr');d.className='sep';d.style.margin=x.spacing==2?'10px 0':'3px 0';d.style.borderTopStyle=x.divider?'solid':'none';p.appendChild(d)}
-  if(x.type==='buttons'){let d=document.createElement('div');d.className='preview-buttons';x.buttons.forEach(b=>{let z=document.createElement('button');z.textContent=b.label;z.className=b.style===5?'link':'';d.appendChild(z)});p.appendChild(d)}
+  if(x.type==='buttons'){let d=document.createElement('div');d.className='preview-buttons';x.buttons.forEach(b=>{let z=document.createElement('button');z.type='button';z.textContent=b.label;z.className=b.style===5?'link':'';d.appendChild(z)});p.appendChild(d)}
   if(x.type==='gallery'){let d=document.createElement('div');d.style.display='flex';d.style.flexWrap='wrap';d.style.gap='8px';x.urls.forEach(u=>{let im=document.createElement('img');im.src=u;im.style.cssText='width:min(180px,45%);max-height:150px;object-fit:cover;border-radius:5px';d.appendChild(im)});p.appendChild(d)}
   if(x.type==='file'){let d=document.createElement('div');d.style.cssText='padding:10px;background:#232428;border-radius:6px';d.textContent='📎 '+x.name;p.appendChild(d)}
  });
  $('#json').value=JSON.stringify(payload(),null,2);
 }
-function markdown(s){return esc(s).replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/\*(.*?)\*/g,'<i>$1</i>').replace(/__(.*?)__/g,'<u>$1</u>').replace(/~~(.*?)~~/g,'<s>$1</s>').replace(/`(.*?)`/g,'<code>$1</code>').replace(/\n/g,'<br>')}
+function formatInlineDiscord(escapedText){
+ return escapedText
+  .replace(/&lt;@&amp;([^&<>]+)&gt;/g,(_,id)=>`<span class="mention-pill">@Role (${esc(id)})</span>`)
+  .replace(/&lt;@!?([^&<>]+)&gt;/g,(_,id)=>`<span class="mention-pill">@User (${esc(id)})</span>`)
+  .replace(/&lt;#([^&<>]+)&gt;/g,(_,id)=>`<span class="mention-pill">#${esc(id)}</span>`)
+  .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+  .replace(/\*(.+?)\*/g,'<i>$1</i>')
+  .replace(/__(.+?)__/g,'<u>$1</u>')
+  .replace(/~~(.+?)~~/g,'<s>$1</s>')
+  .replace(/`(.+?)`/g,'<code>$1</code>');
+}
+function markdown(s){
+ const lines=String(s??'').replace(/\r\n/g,'\n').split('\n');
+ const html=[];
+ for(let i=0;i<lines.length;i++){
+  const rawLine=lines[i];
+  const h3Match=rawLine.match(/^\s{0,3}###\s+(.*)$/);
+  const h2Match=!h3Match&&rawLine.match(/^\s{0,3}##\s+(.*)$/);
+  const h1Match=!h3Match&&!h2Match&&rawLine.match(/^\s{0,3}#\s+(.*)$/);
+  if(h3Match){
+   html.push(`<h3>${formatInlineDiscord(esc(h3Match[1]))}</h3>`);
+  }else if(h2Match){
+   html.push(`<h2>${formatInlineDiscord(esc(h2Match[1]))}</h2>`);
+  }else if(h1Match){
+   html.push(`<h1>${formatInlineDiscord(esc(h1Match[1]))}</h1>`);
+  }else{
+   html.push(formatInlineDiscord(esc(rawLine)));
+   if(i<lines.length-1)html.push('<br>');
+  }
+ }
+ return html.join('');
+}
 async function copy(){renderPreview();try{await navigator.clipboard.writeText($('#json').value);$('#copyStatus').textContent='Copied!';setTimeout(()=>$('#copyStatus').textContent='',1800)}catch(e){$('#json').select();document.execCommand('copy');$('#copyStatus').textContent='Copied!'}}
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));
-['accent','accentEnabled','author','avatarUrl'].forEach(id=>$('#'+id).addEventListener('input',renderPreview));
+['accent','author','avatarUrl'].forEach(id=>$('#'+id).addEventListener('input',renderPreview));
+$('#accentPicker').addEventListener('input',e=>{$('#accent').value=e.target.value.toLowerCase();renderPreview();});
+$('#accentToggleBtn').addEventListener('click',()=>setAccentEnabled(!accentEnabled));
+$('#useDefaultLogo').onclick=()=>{$('#avatarUrl').value=DEFAULT_LOGO_URL;renderPreview()};
+$('#toggleImport').onclick=()=>{$('#importBox').hidden=!$('#importBox').hidden;if(!$('#importBox').hidden)$('#importInput').focus()};
+$('#closeImport').onclick=()=>{$('#importBox').hidden=true};
+$('#applyImport').onclick=importJsonPayload;
+$('#clearImport').onclick=()=>{$('#importInput').value='';$('#importFeedback').textContent='';$('#importFeedback').className='import-feedback'};
 $('#copyJson').onclick=copy;$('#copyTop').onclick=copy;$('#formatJson').onclick=renderPreview;
 $('#downloadJson').onclick=()=>{renderPreview();let blob=new Blob([$('#json').value],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='components-v2-message.json';a.click();URL.revokeObjectURL(a.href)};
 $('#reset').onclick=()=>{if(confirm('Clear the current message?')){items=[];render()}};
