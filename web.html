@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discord Components V2 Builder</title>
+<style>
+  :root {
+    --bg-canvas: #121316;
+    --bg-surface: #1b1d21;
+    --bg-elevated: #24262c;
+    --bg-input: #141518;
+    --border-subtle: #2e3138;
+    --border-focus: #5865f2;
+    --text-primary: #f2f3f5;
+    --text-secondary: #9ba1ab;
+    --text-muted: #6c727d;
+    --accent: #5865f2;
+    --accent-hover: #4752c4;
+    --success: #23a55a;
+    --success-hover: #1d8a4b;
+    --danger: #da373c;
+    --danger-hover: #b82b30;
+    --discord-bg: #313338;
+    --discord-embed: #2b2d31;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  header {
+    padding: 14px 28px;
+    background: rgba(27, 29, 33, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #5865f2, #7983f5);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 16px;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(88, 101, 242, 0.35);
+  }
+
+  h1 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: rgba(88, 101, 242, 0.16);
+    color: #949cf7;
+    border: 1px solid rgba(88, 101, 242, 0.3);
+  }
+
+  header small {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 1px;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  /* Buttons */
+  button, select, input, textarea {
+    font: inherit;
+  }
+
+  button {
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+  }
+
+  button:hover {
+    background: var(--accent-hover);
+  }
+
+  button:active {
+    transform: translateY(1px);
+  }
+
+  button.secondary {
+    background: var(--bg-elevated);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+  }
+
+  button.secondary:hover {
+    background: #2f323a;
+    border-color: #3f434d;
+  }
+
+  button.green {
+    background: var(--success);
+  }
+
+  button.green:hover {
+    background: var(--success-hover);
+  }
+
+  button.danger {
+    background: rgba(218, 55, 60, 0.14);
+    border-color: rgba(218, 55, 60, 0.3);
+    color: #f38b8e;
+  }
+
+  button.danger:hover {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  /* Main Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(360px, 1.08fr) minmax(360px, 0.92fr);
+    gap: 24px;
+    padding: 24px 28px 48px;
+    max-width: 1520px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .right-column {
+    position: sticky;
+    top: 82px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .panel-head {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  .panel-subtitle {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .panel-body {
+    padding: 20px;
+  }
+
+  /* Settings Grid */
+  .settings-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 165px 1fr;
+    gap: 12px;
+  }
+
+  .settings-grid .full-span {
+    grid-column: 1 / -1;
+  }
+
+  .field-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+
+  .field-header label {
+    margin-bottom: 0 !important;
+  }
+
+  .toggle-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+
+  .field {
+    margin-bottom: 12px;
+  }
+
+  .field:last-child {
+    margin-bottom: 0;
+  }
+
+  .field label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 9px 11px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  }
+
+  input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 76px;
+    line-height: 1.5;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.2);
+  }
+
+  /* Component Palette */
+  .add-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .add-grid button {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    justify-content: flex-start;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .add-grid button:hover {
+    background: rgba(88, 101, 242, 0.14);
+    border-color: rgba(88, 101, 242, 0.5);
+    color: #fff;
+  }
+
+  /* Component Stack Cards */
+  .component-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .item {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    transition: border-color 0.15s ease;
+  }
+
+  .item:hover {
+    border-color: #3e424c;
+    border-left-color: var(--accent);
+  }
+
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+
+  .item-top span {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 12px;
+    margin-left: 4px;
+  }
+
+  .item-actions {
+    display: flex;
+    gap: 5px;
+  }
+
+  .item-actions button {
+    padding: 4px 9px;
+    font-size: 12px;
+    border-radius: 5px;
+  }
+
+  .item textarea {
+    min-height: 68px;
+  }
+
+  /* Checkbox styling */
+  .item label:has(input[type="checkbox"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+
+  /* Live Discord Preview */
+  .preview-wrap {
+    background: var(--discord-bg);
+    min-height: 220px;
+    padding: 22px;
+  }
+
+  .discord-message {
+    display: flex;
+    gap: 14px;
+    max-width: 100%;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+    flex: none;
+  }
+
+  .message-content {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .username {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .username small {
+    font-weight: 700;
+    font-size: 10px;
+    background: #5865f2;
+    color: #fff;
+    padding: 1px 5px;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+  }
+
+  .container-preview {
+    background: var(--discord-embed);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-left: 4px solid #5865f2;
+    border-radius: 6px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .container-preview.no-accent {
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .preview-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #dbdee1;
+    font-size: 14px;
+  }
+
+  .preview-text code {
+    background: #1e1f22;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 12.5px;
+  }
+
+  .preview-muted {
+    color: var(--text-secondary);
+  }
+
+  .preview-section {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .preview-section .body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .thumb {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #1e1f22;
+  }
+
+  .sep {
+    border: 0;
+    border-top: 1px solid #3f4147;
+    width: 100%;
+    margin: 3px 0;
+  }
+
+  .preview-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .preview-buttons button {
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 4px;
+  }
+
+  .preview-buttons .link {
+    background: #4e5058;
+  }
+
+  /* JSON Output */
+  .json-area {
+    min-height: 240px;
+    font-family: "JetBrains Mono", Consolas, Monaco, monospace;
+    font-size: 12px;
+    line-height: 1.55;
+    background: #101114;
+    color: #c9d1d9;
+    border-color: var(--border-subtle);
+  }
+
+  .json-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .status {
+    color: #3ba55c;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .note {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+  }
+
+  @media (max-width: 980px) {
+    .layout {
+      grid-template-columns: 1fr;
+      padding: 16px;
+    }
+    .right-column {
+      position: static;
+    }
+    .add-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    header {
+      padding: 12px 16px;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .settings-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-icon">V2</div>
+    <div>
+      <h1>Discord Components Builder <span class="badge">IS_COMPONENTS_V2</span></h1>
+      <small>Assemble layout blocks visually, preview live, and export clean JSON payloads.</small>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="secondary" id="reset">Reset</button>
+    <button class="green" id="copyTop">Copy JSON</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel">
+    <div class="panel-head">
+      <span>Message Composer</span>
+      <span class="panel-subtitle">Configure &amp; stack components</span>
+    </div>
+    <div class="panel-body">
+      <div class="section-label"><span>Container &amp; Preview Appearance</span></div>
+      <div class="settings-card">
+        <div class="settings-grid">
+          <div class="field">
+            <div class="field-header">
+              <label for="accent">Accent colour (hex)</label>
+              <label class="toggle-inline" title="Enable or disable container accent colour">
+                <input type="checkbox" id="accentEnabled" checked>
+                <span>Enabled</span>
+              </label>
+            </div>
+            <input id="accent" value="#5865f2" placeholder="#5865f2">
+          </div>
+          <div class="field">
+            <label for="author">Bot / Author name (preview)</label>
+            <input id="author" value="Your Bot">
+          </div>
+          <div class="field full-span">
+            <label for="avatarUrl">Avatar URL (preview only)</label>
+            <input id="avatarUrl" placeholder="https://example.com/avatar.png">
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label"><span>Insert Component</span></div>
+      <div class="add-grid">
+        <button data-add="text">＋ Text Display</button>
+        <button data-add="section">＋ Section</button>
+        <button data-add="separator">＋ Separator</button>
+        <button data-add="buttons">＋ Action Row</button>
+        <button data-add="gallery">＋ Media Gallery</button>
+        <button data-add="file">＋ File</button>
+      </div>
+
+      <div class="section-label"><span>Message Structure</span></div>
+      <div id="components" class="component-list"></div>
+
+      <p class="note"><strong>Tip:</strong> Text Display supports Discord markdown (<code>**bold**</code>, <code>*italic*</code>, <code>`code`</code>). Use a Section to pair text with a right-aligned thumbnail.</p>
+    </div>
+  </section>
+
+  <div class="right-column">
+    <section class="panel">
+      <div class="panel-head">
+        <span>Live Discord Preview</span>
+        <span class="panel-subtitle">Approximate rendering</span>
+      </div>
+      <div class="preview-wrap">
+        <div class="discord-message">
+          <div class="avatar" id="avatar">Y</div>
+          <div class="message-content">
+            <div class="username"><span id="authorPreview">Your Bot</span><small>BOT</small></div>
+            <div class="container-preview" id="preview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span>JSON Payload</span>
+        <span id="copyStatus" class="status"></span>
+      </div>
+      <div class="panel-body">
+        <textarea id="json" class="json-area" spellcheck="false" readonly></textarea>
+        <div class="json-actions">
+          <button class="green" id="copyJson">Copy JSON</button>
+          <button class="secondary" id="downloadJson">Download .json</button>
+          <button class="secondary" id="formatJson">Refresh JSON</button>
+        </div>
+        <p class="note">Includes <strong>flags: 32768</strong> (<code>IS_COMPONENTS_V2</code>). Paste directly into your Discord bot or webhook API request body.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+let items=[],seq=0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function isAccentEnabled(){return $('#accentEnabled')?$('#accentEnabled').checked:true;}
+function add(type){
+ const id=++seq;
+ const defaults={
+  text:{type:'text',content:'**Hello!**\nThis is a Discord Components V2 message.'},
+  section:{type:'section',content:'**Section title**\nAdd your section text here.',url:'https://example.com/image.png'},
+  separator:{type:'separator',divider:true,spacing:1},
+  buttons:{type:'buttons',buttons:[{label:'Click me',style:1,custom_id:'example_click'}]},
+  gallery:{type:'gallery',urls:['https://cdn.discordapp.com/embed/avatars/0.png']},
+  file:{type:'file',url:'https://example.com/file.png',name:'example.png'}
+ };
+ items.push({id,...defaults[type]});render();
+}
+function remove(id){items=items.filter(x=>x.id!==id);render()}
+function move(id,dir){const i=items.findIndex(x=>x.id===id),j=i+dir;if(j<0||j>=items.length)return;[items[i],items[j]]=[items[j],items[i]];render()}
+function update(id,key,value){const x=items.find(x=>x.id===id);if(x)x[key]=value;renderPreview()}
+function render(){
+ const root=$('#components');root.innerHTML='';
+ if(!items.length)root.innerHTML='<div class="item preview-muted">No components yet. Choose a component above to start building your message.</div>';
+ items.forEach((x,i)=>{
+  const el=document.createElement('div');el.className='item';
+  let controls='';
+  if(x.type==='text')controls=`<div class="field"><label>Text (Discord markdown supported)</label><textarea data-key="content">${esc(x.content)}</textarea></div>`;
+  if(x.type==='section')controls=`<div class="field"><label>Section text</label><textarea data-key="content">${esc(x.content)}</textarea></div><div class="field"><label>Thumbnail image URL</label><input data-key="url" value="${esc(x.url)}"></div>`;
+  if(x.type==='separator')controls=`<div class="field"><label>Spacing</label><select data-key="spacing"><option value="1" ${x.spacing==1?'selected':''}>Small</option><option value="2" ${x.spacing==2?'selected':''}>Large</option></select></div><label><input type="checkbox" data-key="divider" ${x.divider?'checked':''} style="width:auto"> Show divider line</label>`;
+  if(x.type==='buttons')controls=`<div class="field"><label>Button label</label><input data-button="label" value="${esc(x.buttons[0].label)}"></div><div class="field"><label>Button style</label><select data-button="style"><option value="1">Primary</option><option value="2">Secondary</option><option value="3">Success</option><option value="4">Danger</option><option value="5">Link</option></select></div><div class="field"><label>Custom ID (styles 1–4) or URL (style 5)</label><input data-button="target" value="${esc(x.buttons[0].style===5?x.buttons[0].url:x.buttons[0].custom_id||'example_click')}"></div>`;
+  if(x.type==='gallery')controls=`<div class="field"><label>Image URL (one image per line)</label><textarea data-key="urls">${esc(x.urls.join('\n'))}</textarea></div>`;
+  if(x.type==='file')controls=`<div class="field"><label>Attachment URL</label><input data-key="url" value="${esc(x.url)}"></div><div class="field"><label>Filename</label><input data-key="name" value="${esc(x.name)}"></div>`;
+  el.innerHTML=`<div class="item-top"><div>${i+1}. ${x.type.toUpperCase()} <span>#${x.id}</span></div><div class="item-actions"><button class="secondary" data-move="-1">↑</button><button class="secondary" data-move="1">↓</button><button class="danger" data-remove>Remove</button></div></div>${controls}`;
+  el.querySelectorAll('[data-key]').forEach(inp=>{let key=inp.dataset.key;inp.addEventListener('input',()=>{let v=inp.type==='checkbox'?inp.checked:inp.value;if(key==='spacing')v=Number(v);if(key==='urls')v=v.split('\n').map(s=>s.trim()).filter(Boolean);update(x.id,key,v)});});
+  el.querySelectorAll('[data-button]').forEach(inp=>{if(inp.dataset.button==='style')inp.value=x.buttons[0].style;inp.addEventListener('input',()=>{let b=x.buttons[0],k=inp.dataset.button;if(k==='label')b.label=inp.value;if(k==='style'){b.style=Number(inp.value);render()}if(k==='target'){if(b.style===5)b.url=inp.value;else b.custom_id=inp.value;}renderPreview()})});
+  el.querySelector('[data-remove]').onclick=()=>remove(x.id);el.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>move(x.id,Number(b.dataset.move)));
+  root.appendChild(el);
+ });
+ renderPreview();
+}
+function apiComponent(x){
+ if(x.type==='text')return {type:10,content:x.content};
+ if(x.type==='section')return {type:9,components:[{type:10,content:x.content}],accessory:{type:11,media:{url:x.url}}};
+ if(x.type==='separator')return {type:14,divider:!!x.divider,spacing:Number(x.spacing)};
+ if(x.type==='buttons')return {type:1,components:x.buttons.map(b=>b.style===5?{type:2,style:5,label:b.label,url:b.url||'https://example.com'}:{type:2,style:Number(b.style),label:b.label,custom_id:b.custom_id||'button_click'})};
+ if(x.type==='gallery')return {type:12,items:x.urls.map(url=>({media:{url}}))};
+ if(x.type==='file')return {type:13,file:{url:x.url},name:x.name};
+}
+function payload(){
+ const container={type:17,components:items.map(apiComponent)};
+ if(isAccentEnabled()){
+  container.accent_color=parseInt(($('#accent').value||'#5865f2').replace('#',''),16)||5793266;
+ }
+ return {flags:32768,components:[container]};
+}
+function renderPreview(){
+ const p=$('#preview');p.innerHTML='';$('#authorPreview').textContent=$('#author').value||'Your Bot';$('#avatar').textContent=($('#author').value||'Y').trim().charAt(0).toUpperCase()||'Y';
+ const avatarUrl=$('#avatarUrl').value;if(avatarUrl){$('#avatar').style.backgroundImage=`url("${avatarUrl.replace(/"/g,'')}")`;$('#avatar').style.backgroundSize='cover';$('#avatar').textContent=''}else{$('#avatar').style.backgroundImage='none'}
+ const accentOn=isAccentEnabled();
+ $('#accent').disabled=!accentOn;
+ if(accentOn){
+  $('#preview').classList.remove('no-accent');
+  $('#preview').style.borderLeftColor=$('#accent').value||'#5865f2';
+ }else{
+  $('#preview').classList.add('no-accent');
+  $('#preview').style.borderLeftColor='';
+ }
+ if(!items.length){p.innerHTML='<span class="preview-muted">Your message preview will appear here.</span>'}
+ items.forEach(x=>{
+  if(x.type==='text'){let d=document.createElement('div');d.className='preview-text';d.innerHTML=markdown(x.content);p.appendChild(d)}
+  if(x.type==='section'){let d=document.createElement('div');d.className='preview-section';d.innerHTML=`<div class="body preview-text">${markdown(x.content)}</div><img class="thumb" src="${esc(x.url)}" onerror="this.style.display='none'">`;p.appendChild(d)}
+  if(x.type==='separator'){let d=document.createElement('hr');d.className='sep';d.style.margin=x.spacing==2?'10px 0':'3px 0';d.style.borderTopStyle=x.divider?'solid':'none';p.appendChild(d)}
+  if(x.type==='buttons'){let d=document.createElement('div');d.className='preview-buttons';x.buttons.forEach(b=>{let z=document.createElement('button');z.textContent=b.label;z.className=b.style===5?'link':'';d.appendChild(z)});p.appendChild(d)}
+  if(x.type==='gallery'){let d=document.createElement('div');d.style.display='flex';d.style.flexWrap='wrap';d.style.gap='8px';x.urls.forEach(u=>{let im=document.createElement('img');im.src=u;im.style.cssText='width:min(180px,45%);max-height:150px;object-fit:cover;border-radius:5px';d.appendChild(im)});p.appendChild(d)}
+  if(x.type==='file'){let d=document.createElement('div');d.style.cssText='padding:10px;background:#232428;border-radius:6px';d.textContent='📎 '+x.name;p.appendChild(d)}
+ });
+ $('#json').value=JSON.stringify(payload(),null,2);
+}
+function markdown(s){return esc(s).replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/\*(.*?)\*/g,'<i>$1</i>').replace(/__(.*?)__/g,'<u>$1</u>').replace(/~~(.*?)~~/g,'<s>$1</s>').replace(/`(.*?)`/g,'<code>$1</code>').replace(/\n/g,'<br>')}
+async function copy(){renderPreview();try{await navigator.clipboard.writeText($('#json').value);$('#copyStatus').textContent='Copied!';setTimeout(()=>$('#copyStatus').textContent='',1800)}catch(e){$('#json').select();document.execCommand('copy');$('#copyStatus').textContent='Copied!'}}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));
+['accent','accentEnabled','author','avatarUrl'].forEach(id=>$('#'+id).addEventListener('input',renderPreview));
+$('#copyJson').onclick=copy;$('#copyTop').onclick=copy;$('#formatJson').onclick=renderPreview;
+$('#downloadJson').onclick=()=>{renderPreview();let blob=new Blob([$('#json').value],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='components-v2-message.json';a.click();URL.revokeObjectURL(a.href)};
+$('#reset').onclick=()=>{if(confirm('Clear the current message?')){items=[];render()}};
+add('text');
+</script>
+</body>
+</html>
